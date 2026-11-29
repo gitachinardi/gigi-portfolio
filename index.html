@@ -297,6 +297,29 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
   .overlay,.overlay.open{transition:none}
   html{scroll-behavior:auto}
 }
+
+/* trash: collage, tiles, paper band */
+.collage{position:relative;width:100%;max-width:1400px;margin:0 auto;aspect-ratio:var(--ar)}
+.collage img{position:absolute;height:auto;display:block;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);cursor:zoom-in}
+.collage img.fx{box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.collage img:hover{transform:rotate(0deg) scale(1.025);z-index:20!important}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1vw,14px);max-width:1100px;margin:0 auto}
+.tile{position:relative;aspect-ratio:1;overflow:hidden;background:#111}
+.tile img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.tile .z{opacity:0;transition:opacity .22s}
+.tile.on .z,.tile:hover .z{opacity:1}
+.blk.paper{background:var(--paper);color:#0a0a0b;margin-top:clamp(90px,11vw,170px);padding:clamp(60px,8vw,120px) var(--pad) clamp(30px,4vw,60px)}
+.blk.paper+.blk.paper{margin-top:0;padding-top:clamp(20px,3vw,50px)}
+.blk.paper+.blk:not(.paper){margin-top:0}
+.blk.paper img{mix-blend-mode:multiply}
+.blk.paper .collage img{box-shadow:none}
+@media (max-width:700px){
+  .collage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .collage img{position:static;width:100%!important;transform:none}
+  .collage img[style*="--wd:3"],.collage img[style*="--wd:4"]{grid-column:1/-1}
+  .collage img:hover{transform:none}
+  .tgrid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -657,6 +680,31 @@ const ALL = [
     blocks:[
       {embeds:[{t:'img',src:'https://freight.cargo.site/w/1080/i/0707b63a1787fcf81f6e4840bb48afe3da23d226271bdcab27cfd9257385a6e8/LINES_3.gif'}], one:true}
     ]
+  },
+  {
+    id:'trash', title:'Trash', cat:'Bin · Freestyle',
+    lead:'The bin: freestyle work, side projects and experiments that never fit a brief. Illustration, lettering, posters, painted frames and tufted rugs.',
+    blocks:[
+      {embeds:[{t:'mp4',src:'img/tr-motion.mp4'}], one:true},
+      {gap:true, pstrip:{t:'Scroll sideways →', loop:true, items:['img/tr-other.jpg','img/tr-girl.jpg','img/tr-flight.jpg','img/tr-snakes.webp','img/tr-woman.jpg','img/tr-universo.jpg','img/tr-gothic.webp','img/tr-bear.jpg','img/tr-oliveira.jpg']}},
+      {gap:true, tiles:25},
+      {gap:true, collage:{ar:[100,93], items:[
+        {img:'img/tr-55-01.jpg',x:1,y:3,w:31,r:-2,z:1},{img:'img/tr-55-02.jpg',x:34.5,y:9,w:31,r:1.5,z:2},{img:'img/tr-55-03.jpg',x:68,y:0,w:31,r:-1,z:1},
+        {img:'img/tr-55-05.jpg',x:3,y:43,w:29,r:2,z:1},{img:'img/tr-55-06.jpg',x:36,y:55,w:29,r:-1.5,z:2},{img:'img/tr-55-07.jpg',x:67,y:47,w:31,r:1.8,z:1},
+        {img:'img/tr-planets.webp',x:31,y:39,w:38,r:-5,z:9,nofx:1}]}},
+      {gap:true, collage:{ar:[100,108], items:[
+        {img:'img/tr-afro.jpg',x:2,y:2,w:28,r:-1.5,z:1},{img:'img/tr-deconstruct.jpg',x:32,y:10,w:27,r:1.2,z:2},{img:'img/tr-sp.jpg',x:62,y:0,w:26,r:-1,z:1},
+        {img:'img/tr-under.jpg',x:5,y:48,w:26,r:1,z:1},{img:'img/tr-lost.jpg',x:36,y:52,w:29,r:-1.2,z:2},
+        {img:'img/tr-toque.webp',x:66,y:36,w:32,r:5,z:9,nofx:1},{img:'img/tr-sunny.jpg',x:66,y:72,w:30,r:1.5,z:1}]}},
+      {gap:true, collage:{ar:[100,56], items:[
+        {img:'img/tr-rug-pink.jpg',x:6,y:2,w:38,r:-1.5,z:1},{img:'img/tr-rug-lilac.webp',x:50,y:6,w:34,r:2.5,z:2,nofx:1}]}},
+      {paper:true, collage:{ar:[100,78], items:[
+        {img:'img/tr-monet.jpg',x:2,y:4,w:46,r:-1.2,z:1},{img:'img/tr-rembrandt.jpg',x:54,y:0,w:32,r:1.3,z:1},{img:'img/tr-delacroix.jpg',x:24,y:42,w:44,r:-0.8,z:1}]}},
+      {paper:true, collage:{ar:[100,76], items:[
+        {img:'img/tr-whatever.jpg',x:3,y:2,w:30,z:1},{img:'img/tr-sheet-a.jpg',x:36,y:0,w:33,r:-1,z:1},{img:'img/tr-sheet-c.jpg',x:71,y:6,w:27,z:1},
+        {img:'img/tr-words.jpg',x:3,y:50,w:62,r:-2,z:1},{img:'img/tr-elenao.jpg',x:74,y:34,w:21,z:1}]}},
+      {gap:true, h:'Freestyle', embeds:[{t:'yt',id:'UsVfElI-7oo'}], one:true, stack:true}
+    ]
   }
 ];
 
@@ -673,7 +721,7 @@ const PROJECTS = ['wwf','ai','mcdonalds','ferrero','pg'].map(id=>Object.assign(A
 
 // Archive: pages here, listed in the index only (not in the home carousel).
 const OLD = 'https://gigitachinardi.com/';
-const ARCHIVE = ['kinder','fiat','dior','chris','lidl','pea','unfollow'].map(id=>ALL.find(p=>p.id===id));
+const ARCHIVE = ['kinder','fiat','dior','chris','lidl','pea','unfollow','trash'].map(id=>ALL.find(p=>p.id===id));
 const POOL = [...PROJECTS, ...ARCHIVE];
 
 /* ============ HELPERS ============ */
@@ -795,11 +843,18 @@ function galleryHTML(g){
   }).join('');
   return `<div class="gal ${g.light?'light':''} ${g.scroll?'scroll':''} ${g.cls||''}" style="--c:${g.cols||3}">${items}</div>`;
 }
+function tilesHTML(n){
+  return `<div class="tgrid">${Array.from({length:n},(_,i)=>{const k=pad(i+1);return `<div class="tile"><img src="img/tr-t${k}a.webp" alt="" loading="lazy" draggable="false"><img class="z" src="img/tr-t${k}b.webp" alt="" loading="lazy" draggable="false"></div>`;}).join('')}</div>`;
+}
+function collageHTML(c){
+  const H=c.ar[1], W=c.ar[0];
+  return `<div class="collage" style="--ar:${W}/${H}">${c.items.map(it=>`<img class="${it.nofx?'':'fx'}" src="${it.img}" alt="${it.alt||''}" loading="lazy" decoding="async" style="left:${it.x/W*100}%;top:${it.y/H*100}%;width:${it.w/W*100}%;z-index:${it.z||1};--r:${it.r||0}deg;--wd:${it.w}">`).join('')}</div>`;
+}
 function projectHTML(p){
   const list = PROJECTS.includes(p)?PROJECTS:ARCHIVE, idx = list.indexOf(p), m = list.length;
   const prev = list[(idx-1+m)%m], next = list[(idx+1)%m];
   const blocks = p.blocks.map(b=>`
-    <section class="blk ${b.gap?'gap':''} ${b.bg?'hasbg':''}" ${b.bg?`style="--bg-img:url('${b.bg}')"`:''}>
+    <section class="blk ${b.gap?'gap':''} ${b.bg?'hasbg':''} ${b.paper?'paper':''}" ${b.bg?`style="--bg-img:url('${b.bg}')"`:''}>
       ${b.when?`<div class="when s">${b.when}</div>`:''}
       ${b.h?`<h3>${b.h}</h3>`:''}
       ${b.p?`<p>${b.p}</p>`:''}
@@ -807,7 +862,9 @@ function projectHTML(p){
       ${b.loop?`<video class="bleedvid" data-vsrc="${b.loop.vid}" poster="${b.loop.poster||''}" muted loop playsinline preload="none"></video>`:''}
       ${b.image?`<img class="bimg ${b.image.cls||''}" src="${b.image.src}" alt="${b.image.alt||''}">`:''}
       ${b.gallery?galleryHTML(b.gallery):''}
-      ${b.pstrip?`<div class="pstrip ${b.pstrip.loop?'loop':''}">${(b.pstrip.loop?[0,1,2]:[0]).map(k=>b.pstrip.items.map((i,x)=>`<img src="img/fe-${i}.jpg" data-full="img/fe-${i}-L.jpg" data-i="${x}" ${k!==1?'data-dup="1"':''} alt="" ${b.pstrip.loop?'':'loading="lazy"'} draggable="false">`).join('')).join('')}</div><div class="pcap s">${b.pstrip.t}</div>`:''}
+      ${b.pstrip?`<div class="pstrip ${b.pstrip.loop?'loop':''}">${(b.pstrip.loop?[0,1,2]:[0]).map(k=>b.pstrip.items.map((i,x)=>`<img src="${/^img\//.test(i)?i:`img/fe-${i}.jpg`}" data-full="${/^img\//.test(i)?i:`img/fe-${i}-L.jpg`}" data-i="${x}" ${k!==1?'data-dup="1"':''} alt="" ${b.pstrip.loop?'':'loading="lazy"'} draggable="false">`).join('')).join('')}</div><div class="pcap s">${b.pstrip.t}</div>`:''}
+      ${b.tiles?tilesHTML(b.tiles):''}
+      ${b.collage?collageHTML(b.collage):''}
       ${b.ph?`<div class="ph s">${b.ph}</div>`:''}
       ${b.rows?`<ul class="rowlist s">${b.rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul>`:''}
       ${b.trio?`<div class="trio"><figure class="fm"><video data-vsrc="${b.trio[0].vid}" poster="${b.trio[0].poster||''}" muted loop playsinline preload="none"></video></figure>${embedHTML(b.trio[1])}<figure class="fm"><video data-vsrc="${b.trio[2].vid}" poster="${b.trio[2].poster||''}" muted loop playsinline preload="none"></video></figure></div>`:''}
@@ -869,6 +926,7 @@ function openProject(id){
   ovScroll.scrollTop = 0;
   lazyEmbeds();
   if(window.initLoops) window.initLoops(ov);
+  if(window.initTiles) window.initTiles(ov);
   ov.classList.add('open');
   ov.setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
@@ -921,11 +979,11 @@ route();
   lb.innerHTML='<button class="x">Close ✕</button><button class="pv">←</button><img alt=""><button class="nx">→</button><div class="ct s"></div>';
   document.body.appendChild(lb);
   const im=lb.querySelector('img'),ct=lb.querySelector('.ct');let grp=[],i=0;
-  const SEL='.gal img,.pstrip img,.bimg:not(.awards),.ov-intro img:not(.panda)';
+  const SEL='.gal img,.pstrip img,.collage img,.bimg:not(.awards),.ov-intro img:not(.panda)';
   const src=el=>el.dataset.full||el.currentSrc||el.src;
   function show(k){i=(k+grp.length)%grp.length;im.src=src(grp[i]);ct.textContent=grp.length>1?(i+1)+' / '+grp.length:'';
     lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=grp.length>1?'':'none';}
-  function open(el){const c=el.closest('.pstrip,.gal')||el.parentNode;if(el.dataset.dup)el=c.querySelector('img[data-i="'+el.dataset.i+'"]:not([data-dup])');grp=[...c.querySelectorAll('img')].filter(x=>x.matches(SEL)&&!x.dataset.dup);if(!grp.includes(el))grp=[el];lb.classList.add('open');show(grp.indexOf(el));}
+  function open(el){const c=el.closest('.pstrip,.gal,.collage')||el.parentNode;if(el.dataset.dup)el=c.querySelector('img[data-i="'+el.dataset.i+'"]:not([data-dup])');grp=[...c.querySelectorAll('img')].filter(x=>x.matches(SEL)&&!x.dataset.dup);if(!grp.includes(el))grp=[el];lb.classList.add('open');show(grp.indexOf(el));}
   function close(){lb.classList.remove('open');im.removeAttribute('src');}
   document.addEventListener('mouseover',e=>{const t=e.target;if(t.tagName==='IMG'&&t.matches(SEL))t.classList.add('zoomable');});
   document.addEventListener('click',e=>{
@@ -947,6 +1005,20 @@ route();
     st.addEventListener('scroll',fix,{passive:true});
     const imgs=[...st.querySelectorAll('img')];const ready=()=>{if(!st.__init&&imgs.every(i=>i.complete)){st.__init=1;st.scrollLeft=w();}};imgs.forEach(im=>im.addEventListener('load',ready));ready();
     setTimeout(()=>{if(st.scrollLeft<5)st.scrollLeft=w();},400);
+  });};
+  window.initTiles=function(root){(root||document).querySelectorAll('.tgrid').forEach(g=>{
+    if(g.__t)return;g.__t=1;
+    const T=[...g.children];let run=false,tm=[];
+    const clear=()=>{tm.forEach(clearTimeout);tm=[];T.forEach(t=>t.classList.remove('on'));};
+    const at=(f,ms)=>tm.push(setTimeout(f,ms));
+    function cycle(){
+      clear();let t=0;
+      T.forEach(el=>{at(()=>el.classList.add('on'),t);at(()=>el.classList.remove('on'),t+450);t+=500;});
+      for(let k=0;k<2;k++){at(()=>T.forEach(e=>e.classList.add('on')),t);t+=260;at(()=>T.forEach(e=>e.classList.remove('on')),t);t+=260;}
+      at(()=>{if(run&&document.body.contains(g))cycle();},t+900);
+    }
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    new IntersectionObserver(es=>es.forEach(e=>{run=e.isIntersecting;if(run)cycle();else clear();}),{root:ovScroll}).observe(g);
   });};
   window.initLoops(document);
   // drag to scroll strips
