@@ -107,7 +107,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .sec{padding:96px var(--pad) 40px}
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-bottom:34px;color:var(--neon)}
 .big{font-family:var(--f-display);text-transform:uppercase;line-height:.9;font-size:clamp(56px,11vw,190px)}
-.outline{color:transparent;-webkit-text-stroke:1px var(--neon)}
+.outline{color:transparent;-webkit-text-stroke:1px var(--neon);letter-spacing:-.01em;font-weight:400}
+.about h2.big,.contact h2.big{font-weight:400;white-space:nowrap;line-height:.8;letter-spacing:-.01em}
 
 /* index */
 .rows{border-top:1px solid var(--line)}
@@ -120,7 +121,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 
 /* about */
 .about{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.about .l{grid-column:1/8}
+.about .l{grid-column:1/13}
 .about .r{grid-column:8/13;align-self:end}
 .about p{max-width:46ch}
 .about p+p{margin-top:14px}
@@ -325,7 +326,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 <body>
 
 <header class="top">
-  <a class="brand" href="#work">Gigi Tachinardi<sup>®</sup><small class="s">Creative Director based in Madrid<br>Brand, Film, Print, Data &amp; AI</small><small class="s go">Click the disc to enter ↗</small></a>
+  <a class="brand" href="#work">Gigi Tachinardi<sup>®</sup><small class="s go">Click the disc to enter ↗</small></a>
   <nav class="s">
     <a href="#work">Work</a><a href="#index">Index</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
@@ -362,8 +363,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
     <div class="l"><h2 class="big">Hi, I'm <span class="outline">Gigi.</span></h2></div>
     <div class="r">
       <!-- DRAFT COPY: replace with Gigi's own words -->
-      <p>Creative Director from São Paulo, living in Madrid. Graphic design and visual communication background (2011), with years inside agencies in Germany and Brazil.</p>
-      <p>Her work moves between TV commercials, brand campaigns, print, social, data storytelling and, lately, AI-driven film and experiences.</p>
+      <p>Creative Director from São Paulo, based in Madrid. Graphic design and visual communication background (2011), with years inside agencies in Germany and Brazil.</p>
+      <p>Her work moves between brand, film, print, data and AI: TV commercials, brand campaigns, social, data storytelling and, lately, AI-driven film and experiences.</p>
     </div>
   </div>
 
@@ -425,7 +426,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
   <h2 class="big">Let's <span class="outline">talk.</span></h2>
   <a class="mail" href="mailto:giannatcp@gmail.com">giannatcp@gmail.com</a>
   <div class="links s">
-    <a href="tel:+491762279279">+49 176 227927937</a>
     <a href="tel:+34682672330">+34 682 672 330</a>
     <a href="https://www.instagram.com/gigitachinardi/" target="_blank" rel="noopener">Instagram ↗</a>
     <a href="https://www.linkedin.com/in/giannatachinardi/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -721,7 +721,7 @@ const PROJECTS = ['wwf','ai','mcdonalds','ferrero','pg'].map(id=>Object.assign(A
 
 // Archive: pages here, listed in the index only (not in the home carousel).
 const OLD = 'https://gigitachinardi.com/';
-const ARCHIVE = ['kinder','fiat','dior','chris','lidl','pea','unfollow','trash'].map(id=>ALL.find(p=>p.id===id));
+const ARCHIVE = ['lidl','unfollow','chris','pea','dior','kinder','fiat','trash'].map(id=>ALL.find(p=>p.id===id));
 const POOL = [...PROJECTS, ...ARCHIVE];
 
 /* ============ HELPERS ============ */
