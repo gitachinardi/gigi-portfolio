@@ -10,10 +10,18 @@
 <meta property="og:description" content="Creative Director from São Paulo, based in Madrid. Brand, film, print, data and AI.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ccff00' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ccff00'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 :root{
   --bg:#0a0a0b; --fg:#f1f1ec; --neon:#ccff00; --grey:#8c918e;
   --line:rgba(241,241,236,.16);
@@ -465,7 +473,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
    Stills are hotlinked from the current Cargo site for now.
    Before cancelling Cargo, download originals and point `img` to local files (e.g. /img/wwf.jpg).
 */
-const CARGO = 'https://freight.cargo.site/w/1200/i/';
 const ALL = [
   {
     id:'wwf', title:'WWF Climate Realism', ring:'WWF Climate Realism', cat:'Exhibition · AI · Data',
@@ -520,7 +527,7 @@ const ALL = [
   },
   {
     id:'ai', title:'AI Films', ring:'AI Films', cat:'Short film · Music video',
-    img: CARGO+'7863199b04eeea3b9409c9a939bf0b6b0be6ce99d9e95f70afd188a5f219ca0c/POSTER1.jpg',
+    img: 'img/ai-still.jpg',
     lead:'Experiments in how far AI can go as a filmmaking tool.',
     cred:'Created with AI, together with Nicolau Attallah, at <a class="ulink" href="https://nicoattallah.com/notforyoulab/" target="_blank" rel="noopener">NØTFØRYØU.LAB ↗</a>',
     blocks:[
@@ -579,7 +586,7 @@ const ALL = [
   },
   {
     id:'kinder', title:'Kinder', ring:'Kinder', cat:'Brand campaigns · TVC',
-    img: CARGO+'f2c7771bd52fa03b69af3505834c3adc2155018ff1a256fde5f8d2d843b0eedd/BG_KINDER.jpg',
+    img: 'img/kinder.jpg',
     lead:'Brand, social and promo films for Kinder.', cred:'',
     blocks:[
       {h:'Kinder Pingui', p:'Brand campaign. TVC for Kinder Pingui Germany with our star Ole the Penguin, reminding people of a well-deserved time-out.', embeds:[{t:'vimeo',id:'753753272'}], one:true},
@@ -591,7 +598,7 @@ const ALL = [
   },
   {
     id:'ferrero', title:'Ferrero', ring:'Ferrero', cat:'TVC · Print',
-    img: CARGO+'cd43c55fa2007f9430bba862426b9d44b17fad50208fdddf355d4c90d7106fd4/BG.jpg',
+    img: 'img/ferrero.jpg',
     lead:'Films, posters and campaign ideas for the Ferrero brands: Ferrero Rocher, Mon Chéri, Küsschen and the wider pralines collection.',
     blocks:[
       {h:'Mon Chéri', p:'Campaign film for Ferrero, made with Leo Burnett. An AI-generated film let us test the idea in France, Italy and Germany, then the final film was produced from the AI animatic, which I also made. 2026.', bg:'img/fe-mc-bg.jpg', embeds:[{t:'yt',id:'GLUCrShZSKE'}], one:true},
@@ -605,7 +612,7 @@ const ALL = [
   },
   {
     id:'mcdonalds', title:'McDonald’s Stages', ring:'McDonald’s Stages', cat:'Posters · Print',
-    img: CARGO+'6cbe37fb9c8742c3cdcef731d1807be3cff0733e5cc185e402f884eae6bcfe2d/Bus-Shelter-Poster-Mockup-PSD-Template.jpg',
+    img: 'img/mcdonalds.jpg',
     lead:'The Signature Collection: three posters to follow the new premium burgers from McDonald’s. The idea was to make the burgers the star of the show, or better, the show itself.',
     strip:['New York Festivals 2020 · Finalist','Lürzer’s Archive Vol. 06 · 2019','200 Best Digital Artists Worldwide · 2021'],
     facts:[['Client','McDonald’s'],['Format','Posters · Print'],['Collection','The Signature Collection']],
@@ -698,7 +705,7 @@ const ALL = [
       {gap:true, sym:{cols:1, max:560, ratio:'700/933', items:['img/uf-poster1.webp']}},
       {gap:true, sym:{cols:4, cells:true, max:1400, items:['img/uf-p1.webp','img/uf-p2.webp','img/uf-p3.webp','img/uf-p4.webp','img/uf-p5.webp','img/uf-p6.webp','img/uf-p7.webp','img/uf-p8.webp']}},
       {gap:true, bleed:'img/uf-bars.webp'},
-      {gap:true, sym:{cols:3, cells:true, max:1200, items:['img/uf-circles.gif','img/uf-lines.gif','img/uf-squares.gif']}},
+      {gap:true, sym:{cols:3, cells:true, max:1200, items:['img/uf-circles.webp','img/uf-lines.webp','img/uf-squares.webp']}},
       {gap:true, sym:{cols:1, max:560, ratio:'700/933', items:['img/uf-poster2.webp']}},
       {gap:true, bleed:'img/uf-wave.webp'},
       {gap:true, sym:{cols:1, max:200, ratio:'623/855', items:['img/uf-logo-a.png']}}
@@ -742,7 +749,6 @@ const STILLS = {
 const PROJECTS = ['wwf','ai','mcdonalds','ferrero','pg'].map(id=>Object.assign(ALL.find(p=>p.id===id), STILLS[id]));
 
 // Archive: pages here, listed in the index only (not in the home carousel).
-const OLD = 'https://gigitachinardi.com/';
 const ARCHIVE = ['lidl','unfollow','chris','pea','dior','kinder','fiat','trash'].map(id=>ALL.find(p=>p.id===id));
 const POOL = [...PROJECTS, ...ARCHIVE];
 
